@@ -190,9 +190,6 @@ namespace AutoItControl.Models
         {
             if (combo < _lastCombo)
             {
-#if DEBUG
-                Plugin.Log.Info($"OnComboDidChange");
-#endif
                 _isFullCombo = false;
                 if (PluginConfig.Instance.enableComboDropEvent)
                 {
@@ -214,9 +211,6 @@ namespace AutoItControl.Models
         {
             if (energy < _lastEnergy && _gameStartedTriggered)
             {
-#if DEBUG
-                Plugin.Log.Info($"OnEnergyDidChange");
-#endif
                 _isFullCombo = false;
             }
             _lastEnergy = energy;
@@ -235,9 +229,6 @@ namespace AutoItControl.Models
             {
                 if (!noteCutInfo.allIsOK)
                 {
-#if DEBUG
-                    Plugin.Log.Info($"OnNoteWasCut");
-#endif
                     _isFullCombo = false;
                     SendActionAsync(PluginConfig.Instance.missEventAction);
                 }
@@ -248,9 +239,6 @@ namespace AutoItControl.Models
         {
             if (noteController.noteData.gameplayType != NoteData.GameplayType.Bomb)
             {
-#if DEBUG
-                Plugin.Log.Info($"OnNoteWasMissed");
-#endif
                 _isFullCombo = false;
                 if (PluginConfig.Instance.enableMissEvent)
                 {
