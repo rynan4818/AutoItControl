@@ -18,6 +18,9 @@ BeatSaberで[AutoIt](https://www.autoitscript.com/site/autoit/)を使って外�
 
 ## MOD設定画面（UI）の設定項目について
 ゲーム内のMOD設定画面からは、以下の項目の設定が可能です。
+<img width="714" height="439" alt="image" src="https://github.com/user-attachments/assets/5f131cd2-c6d1-419d-823f-534265c106e6" />
+
+<img width="737" height="402" alt="image" src="https://github.com/user-attachments/assets/e6850775-8c64-4473-bf3e-90219de123c5" />
 
 ### 基本設定
 - **Enable Time Based AutoIt**: 曲時間連動スクリプト機能の有効/無効
