@@ -1,4 +1,4 @@
-﻿using AutoItControl.HarmonyPatches;
+using AutoItControl.HarmonyPatches;
 using AutoItControl.Configuration;
 using AutoIt;
 using System;
@@ -36,16 +36,19 @@ namespace AutoItControl.Models
             _data.ResetEventID();
             this._thread = new Thread(new ThreadStart(() =>
             {
-                if (_data.winActivate != null)
+                var targetWin = PluginConfig.Instance.winActivateTitle;
+                if (string.IsNullOrEmpty(targetWin)) targetWin = _data.winActivate;
+
+                if (PluginConfig.Instance.enableWinActivate && !string.IsNullOrEmpty(targetWin))
                 {
-                    if (AutoItX.WinWait(_data.winActivate, "", 1) == 0)
-                        Plugin.Log.Warn($"WinWait Timeout:{_data.winActivate}");
+                    if (AutoItX.WinWait(targetWin, "", 1) == 0)
+                        Plugin.Log.Warn($"WinWait Timeout:{targetWin}");
                     else
                     {
-                        AutoItX.WinActivate(_data.winActivate);
-                        AutoItX.WinWaitActive(_data.winActivate, "", 3);
+                        AutoItX.WinActivate(targetWin);
+                        AutoItX.WinWaitActive(targetWin, "", 3);
 #if DEBUG
-                        Plugin.Log.Info($"WinActive:{_data.winActivate}");
+                        Plugin.Log.Info($"WinActive:{targetWin}");
 #endif
                     }
                 }
