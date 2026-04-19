@@ -19,14 +19,14 @@ namespace AutoItControl.UI
         public void Initialize()
         {
             _menuButton = new MenuButton("AutoIt Control", "Configure AutoItControl settings.", ShowFlowCoordinator);
-            MenuButtons.instance?.RegisterButton(_menuButton);
+            MenuButtons.Instance?.RegisterButton(_menuButton);
         }
 
         public void Dispose()
         {
             if (_menuButton != null)
             {
-                MenuButtons.instance?.UnregisterButton(_menuButton);
+                MenuButtons.Instance?.UnregisterButton(_menuButton);
                 _menuButton = null;
             }
         }
