@@ -36,8 +36,8 @@ namespace AutoItControl.Models
             _data.ResetEventID();
             this._thread = new Thread(new ThreadStart(() =>
             {
-                var targetWin = PluginConfig.Instance.winActivateTitle;
-                if (string.IsNullOrEmpty(targetWin)) targetWin = _data.winActivate;
+                var targetWin = _data.winActivate;
+                if (string.IsNullOrEmpty(targetWin)) targetWin = PluginConfig.Instance.winActivateTitle;
 
                 if (PluginConfig.Instance.enableWinActivate && !string.IsNullOrEmpty(targetWin))
                 {
