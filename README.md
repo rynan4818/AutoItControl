@@ -7,10 +7,80 @@ BeatSaberで[AutoIt](https://www.autoitscript.com/site/autoit/)を使って外�
     - Pluginフォルダに`AutoItControl.dll`をコピーして下さい。
     - Libsフォルダに`AutoItX3.Assembly.dll` と `AutoItX3_x64.dll` をコピーして下さい。
 
-# 使用方法
-現状は曲専用に作られた、指定曲時間でキーボード送信するスクリプトに対応しています。
+# 機能と設定について
+ゲーム内のMOD設定画面（BSML）から「AutoIt Control」の各種機能の有効/無効などの設定を行うことができます。
+本MODには、大まかに以下の2つの自動制御機能があります。
 
-譜面フォルダに`SongAutoIt.json`と言う名前でスクリプトのJSONファイルを作成します。
+1. **Time Based AutoIt (曲時間連動)**
+    - 曲ごとに用意したスクリプトファイル(`SongAutoIt.json`)の指定曲時間にキーを送信します。
+2. **Event Based AutoIt (イベント連動)**
+    - コンボ数、ミス、クリアなどゲーム内の特定のイベントが発生した際にキーを送信します。
+
+## MOD設定画面（UI）の設定項目について
+ゲーム内のMOD設定画面からは、以下の項目の設定が可能です。
+
+### 基本設定
+- **Enable Time Based AutoIt**: 曲時間連動スクリプト機能の有効/無効
+- **Use Song Specific Script**: 曲ごとの専用スクリプトファイル(`SongAutoIt.json`)を使用するかの有効/無効
+- **Enable Event Based AutoIt**: 各種ゲームイベント連動機能の有効/無効
+- **Send Key Down Delay (ms)**: キーストローク中のキーを押してから離すまでの時間
+- **Win Wait Delay (ms)**: ウィンドウがアクティブになるのを待機する時間
+- **Enable Win Activate**: プレイ開始時に指定ウィンドウをアクティブ（最前面）にする機能の有効/無効。隣に現在設定されている対象ウィンドウタイトル(`winActivateTitle`)が表示されます
+
+### イベント判定設定 (Event Based AutoIt)
+以下の各項目について、それぞれのイベント発生時にキー送信を行うかどうかを個別にON/OFF可能です。
+右側に現在割り当てられているキー送信の内容が表示されます。
+
+- **Game Start Event**: 譜面プレイ開始時
+- **Game End Event**: 譜面プレイ終了時（メニューに戻る時など）
+- **Pause Event**: ポーズ（一時停止）時
+- **Resume Event**: ポーズ解除（レジューム）時
+- **Combo Event**: コンボ数が指定数に達する毎にトリガーします。UIから「**Combo Trigger Count**」でトリガーするコンボ数間隔を設定できます。
+- **Combo Drop Event**: コンボが途切れた時
+- **Miss Event**: ノーツを見逃したり斬り間違えたりした時
+- **Bomb Event**: 爆弾を斬ってしまった時
+- **Clear Event**: 譜面をクリアした時
+- **Fail Event**: 譜面を失敗（フェイル）した時
+- **Full Combo Event**: フルコンボでクリアした時
+
+---
+
+## 各種キー割り当ての手動設定 (UserData/AutoItControl.json)
+
+前述の各イベントで実際に送信されるキーやアクティブにするウィンドウなどは、ゲーム内のUIからは直接変更できないため、設定ファイルを手動で編集する必要があります。
+
+BeatSaberのインストールフォルダ内にある `UserData/AutoItControl.json` を、メモ帳などのテキストエディタで開いて編集してください。
+
+ファイル内には、各イベントごとに `〜EventAction` という名前のブロックが用意されています（例: `gameStartEventAction`, `comboEventAction` など）。
+
+```json
+  "gameStartEventAction": {
+    "SendKeys": "0",
+    "SendFlag": 0,
+    "ControlSendTitle": "",
+    "ControlSendText": "",
+    "ControlSendControlID": "",
+    "ControlSendStringText": "",
+    "ControlSendFlag": 0
+  },
+```
+
+### 変更方法
+上記JSONの値を書き換えることで設定を行います。
+
+1. **通常のキー送信を利用する場合:**
+   - `SendKeys` に送信したいキーを指定します。（例："1" や "{ESC}"、"^!a"など）。AutoItの[Send](https://www.autoitscript.com/autoit3/docs/functions/Send.htm)関数を使用します。[Send関数の日本語訳(但し古いので注意)](https://open-shelf.appspot.com/AutoIt3.3.6.1j/html/functions/Send.htm)
+2. **バックグラウンド送信 (ControlSend) を利用する場合:** AutoItの[ControlSend](https://www.autoitscript.com/autoit3/docs/functions/ControlSend.htm)関数を使用します。[ControlSend関数の日本語訳(但し古いので注意)](https://open-shelf.appspot.com/AutoIt3.3.6.1j/html/functions/ControlSend.htm)
+   - `ControlSendTitle` に対象ウィンドウのタイトルを指定します。
+   - `ControlSendControlID` に対象アプリのControlIDを指定します。
+   - `ControlSendStringText` に送信するキーを指定します。
+3. **ウィンドウを自動で前面に出す機能(Win Activate)の対象タイトルを変更する場合:**
+   - ファイル上部にある `"winActivateTitle": ""` の項目に対象ウィンドウタイトルを書き換えます。
+
+変更して保存した後、BeatSaberを起動してMOD設定画面を開くと、UI上で `[Send: 0]` のように表示内容に反映されていることが確認できます。
+
+# 曲時間連動スクリプトの使用方法 (Time Based AutoIt)
+MOD設定画面から「Enable Time Based AutoIt」を有効にします。さらに「Use Song Specific Script」を有効にした状態で、譜面フォルダに`SongAutoIt.json`と言う名前でスクリプトのJSONファイルを作成します。
 
 ## Sendコマンド
 
