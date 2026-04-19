@@ -33,6 +33,16 @@ namespace AutoItControl.Configuration
         public virtual string autoItScriptPath { get; set; } = DefaultScriptPath;
 
         /// <summary>
+        /// 時間指定ベースのAutoIt実行機能を有効にするかどうか
+        /// </summary>
+        public virtual bool enableTimeBasedAutoIt { get; set; } = true;
+
+        /// <summary>
+        /// イベントベースのAutoIt実行機能を有効にするかどうか
+        /// </summary>
+        public virtual bool enableEventBasedAutoIt { get; set; } = true;
+
+        /// <summary>
         /// 曲専用AutoItスクリプトの有効・無効
         /// </summary>
         public virtual bool songSpecificScript { get; set; } = true;
@@ -74,6 +84,9 @@ namespace AutoItControl.Configuration
         public virtual bool enableComboEvent { get; set; } = false;
         public virtual int comboTriggerCount { get; set; } = 50;
         public virtual AutoItActionConfig comboEventAction { get; set; } = new AutoItActionConfig();
+
+        public virtual bool enableComboDropEvent { get; set; } = false;
+        public virtual AutoItActionConfig comboDropEventAction { get; set; } = new AutoItActionConfig();
 
         public virtual bool enableMissEvent { get; set; } = false;
         public virtual AutoItActionConfig missEventAction { get; set; } = new AutoItActionConfig();

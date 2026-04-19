@@ -191,6 +191,10 @@ namespace AutoItControl.Models
             if (combo < _lastCombo)
             {
                 _isFullCombo = false;
+                if (PluginConfig.Instance.enableComboDropEvent)
+                {
+                    SendActionAsync(PluginConfig.Instance.comboDropEventAction);
+                }
             }
             _lastCombo = combo;
 
@@ -205,7 +209,7 @@ namespace AutoItControl.Models
 
         private void OnEnergyDidChange(float energy)
         {
-            if (energy < _lastEnergy)
+            if (energy < _lastEnergy && _gameStartedTriggered)
             {
                 _isFullCombo = false;
             }
@@ -226,6 +230,7 @@ namespace AutoItControl.Models
                 if (!noteCutInfo.allIsOK)
                 {
                     _isFullCombo = false;
+                    SendActionAsync(PluginConfig.Instance.missEventAction);
                 }
             }
         }

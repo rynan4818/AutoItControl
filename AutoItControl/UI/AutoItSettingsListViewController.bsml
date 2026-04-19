@@ -3,6 +3,21 @@
     <horizontal pad-top="5" pad-bottom="10">
       <vertical>
         <horizontal pref-width='100'>
+          <toggle-setting text="Enable Time Based AutoIt" value="enableTimeBasedAutoIt" preferred-width='95' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Use Song Specific Script" value="songSpecificScript" preferred-width='95' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Enable Event Based AutoIt" value="enableEventBasedAutoIt" preferred-width='95' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <increment-setting text="Send Key Down Delay (ms)" value="sendKeyDownDelay" min="0" max="5000" increment="10" integer-only='true' preferred-width='95' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <increment-setting text="Win Wait Delay (ms)" value="winWaitDelay" min="0" max="5000" increment="10" integer-only='true' preferred-width='95' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
           <toggle-setting text="Enable Win Activate" value="enableWinActivate" preferred-width='60' apply-on-change="true" />
           <text text="~winActivateTitle" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
         </horizontal>
@@ -27,7 +42,11 @@
           <text text="~comboEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
         </horizontal>
         <horizontal pref-width='100'>
-          <increment-setting text="Combo Trigger Count" value="comboTriggerCount" min="1" max="1000" increment="1" preferred-width='40' apply-on-change="true" />
+          <increment-setting text="Combo Trigger Count" value="comboTriggerCount" min="1" max="1000" increment="1" integer-only='true' preferred-width='40' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Combo Drop Event" value="enableComboDropEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~comboDropEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
         </horizontal>
         <horizontal pref-width='100'>
           <toggle-setting text="Miss Event" value="enableMissEvent" preferred-width='60' apply-on-change="true" />

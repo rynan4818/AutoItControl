@@ -7,6 +7,41 @@ namespace AutoItControl.UI
     [HotReload]
     internal class AutoItSettingsListViewController : BSMLAutomaticViewController
     {
+        [UIValue("enableTimeBasedAutoIt")]
+        public bool enableTimeBasedAutoIt
+        {
+            get => PluginConfig.Instance.enableTimeBasedAutoIt;
+            set => PluginConfig.Instance.enableTimeBasedAutoIt = value;
+        }
+
+        [UIValue("enableEventBasedAutoIt")]
+        public bool enableEventBasedAutoIt
+        {
+            get => PluginConfig.Instance.enableEventBasedAutoIt;
+            set => PluginConfig.Instance.enableEventBasedAutoIt = value;
+        }
+
+        [UIValue("songSpecificScript")]
+        public bool songSpecificScript
+        {
+            get => PluginConfig.Instance.songSpecificScript;
+            set => PluginConfig.Instance.songSpecificScript = value;
+        }
+
+        [UIValue("sendKeyDownDelay")]
+        public int sendKeyDownDelay
+        {
+            get => PluginConfig.Instance.sendKeyDownDelay;
+            set => PluginConfig.Instance.sendKeyDownDelay = value;
+        }
+
+        [UIValue("winWaitDelay")]
+        public int winWaitDelay
+        {
+            get => PluginConfig.Instance.winWaitDelay;
+            set => PluginConfig.Instance.winWaitDelay = value;
+        }
+
         [UIValue("enableWinActivate")]
         public bool enableWinActivate
         {
@@ -73,6 +108,16 @@ namespace AutoItControl.UI
 
         [UIValue("comboEventKeys")]
         public string comboEventKeys => GetActionDisplayText(PluginConfig.Instance.comboEventAction);
+
+        [UIValue("enableComboDropEvent")]
+        public bool enableComboDropEvent
+        {
+            get => PluginConfig.Instance.enableComboDropEvent;
+            set => PluginConfig.Instance.enableComboDropEvent = value;
+        }
+
+        [UIValue("comboDropEventKeys")]
+        public string comboDropEventKeys => GetActionDisplayText(PluginConfig.Instance.comboDropEventAction);
 
         [UIValue("enableMissEvent")]
         public bool enableMissEvent
