@@ -1,4 +1,4 @@
-﻿using Zenject;
+using Zenject;
 using AutoItControl.Models;
 
 namespace AutoItControl.Installers
@@ -8,6 +8,7 @@ namespace AutoItControl.Installers
         public override void InstallBindings()
         {
             this.Container.BindInterfacesAndSelfTo<AutoItController>().AsCached().NonLazy();
+            this.Container.BindInterfacesAndSelfTo<AutoItEventManager>().AsCached().NonLazy();
         }
     }
 }

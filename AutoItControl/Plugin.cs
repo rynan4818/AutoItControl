@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using AutoItControl.Configuration;
 using AutoItControl.Installers;
 using IPA;
@@ -34,6 +34,7 @@ namespace AutoItControl
             Log.Debug("Config loaded");
             zenjector.Install<AutoItAppInstaller>(Location.App);
             zenjector.Install<AutoItGameInstaller>(Location.Player);
+            zenjector.Install<AutoItMenuInstaller>(Location.Menu);
             AutoItX.AutoItSetOption("SendKeyDownDelay", PluginConfig.Instance.sendKeyDownDelay);
             AutoItX.AutoItSetOption("WinWaitDelay", PluginConfig.Instance.winWaitDelay);
         }

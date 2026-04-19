@@ -1,0 +1,55 @@
+<bg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd">
+  <settings-container id="settings-container" child-control-width="true" child-control-height="true" child-expand-width="true" child-expand-height="false" size-delta-y="0">
+    <horizontal pad-top="5" pad-bottom="10">
+      <vertical>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Enable Win Activate" value="enableWinActivate" preferred-width='60' apply-on-change="true" />
+          <text text="~winActivateTitle" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Game Start Event" value="enableGameStartEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~gameStartEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Game End Event" value="enableGameEndEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~gameEndEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Pause Event" value="enablePauseEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~pauseEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Resume Event" value="enableResumeEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~resumeEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Combo Event" value="enableComboEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~comboEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <increment-setting text="Combo Trigger Count" value="comboTriggerCount" min="1" max="1000" increment="1" preferred-width='40' apply-on-change="true" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Miss Event" value="enableMissEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~missEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Bomb Event" value="enableBombEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~bombEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Clear Event" value="enableClearEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~clearEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Fail Event" value="enableFailEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~failEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+        <horizontal pref-width='100'>
+          <toggle-setting text="Full Combo Event" value="enableFullComboEvent" preferred-width='60' apply-on-change="true" />
+          <text text="~fullComboEventKeys" font-size="3.5" font-color="#CCFFCC" preferred-width='40' font-align="Right" />
+        </horizontal>
+      </vertical>
+    </horizontal>
+  </settings-container>
+</bg>
